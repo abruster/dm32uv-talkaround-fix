@@ -18,12 +18,13 @@ creates a channel there, so the leftover 1 bits (talkaround among them) stay.
 
 Usage (Command Prompt, in the folder with the file):
     python dm32_clear_talkaround.py "W0SY_2612151200.data"
-    python dm32_clear_talkaround.py "W0SY_2612151200.data" --check       (report only, writes nothing)
-    python dm32_clear_talkaround.py "W0SY_2612151200.data" --zero-empty  (also zero the unused slots)
+    python dm32_clear_talkaround.py "W0SY_2612151200.data" --check     (report only, writes nothing)
+    python dm32_clear_talkaround.py "W0SY_2612151200.data" --no-zero   (skip zeroing unused slots)
 
---zero-empty sets every UNUSED channel slot (after your last channel, up to 4000)
-to zeros, the way the radio's clean blocks come from the factory. Channels you add
-later then come in clean. Existing channels are never touched by it.
+By default it also sets every UNUSED channel slot (after your last channel, up to
+4000) to zeros, the way the radio's clean blocks come from the factory, so channels
+you add later come in clean. Existing channels are never touched by that step.
+(--zero-empty is still accepted; it is now the default.)
 
 Or drag the .data file onto this script in File Explorer.
 """
@@ -66,7 +67,7 @@ def name(d, i):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     check = '--check' in sys.argv
-    zero = '--zero-empty' in sys.argv
+    zero = '--no-zero' not in sys.argv
     if not args:
         print(__doc__); return 1
     src = args[0]

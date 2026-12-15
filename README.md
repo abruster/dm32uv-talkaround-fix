@@ -9,7 +9,7 @@ The radio ships with some blocks of empty channel memory erased to all 1 bits. W
 `dm32_clear_talkaround.py` cleans a copy of your .dat file:
 
 - clears the stuck talkaround bit on every existing channel
-- with `--zero-empty`, zeroes every **unused** channel slot (up to 4,000) so channels you add later come in clean
+- zeroes every **unused** channel slot (up to 4,000) so channels you add later come in clean
 
 It never changes your original file and never touches your channels' other settings. It refuses to write anything if the file doesn't look like a DM-32UV codeplug.
 
@@ -22,12 +22,12 @@ It never changes your original file and never touches your channels' other setti
 1. Read the radio in the CPS and save the .dat file. Keep a copy as your backup.
 2. Drag the .dat file onto the script, or in Command Prompt in that folder:
    ```
-   python dm32_clear_talkaround.py "MyRadio.data" --zero-empty
+   python dm32_clear_talkaround.py "MyRadio.data"
    ```
 3. Open the new `MyRadio_TAcleared.data` file in the CPS and write it to the radio.
 4. Use that file, or a fresh read of the radio, as your starting point from now on. Older backups still carry the bad bits.
 
-**Set up a new radio:** do the same **before** you program anything: read it, run the script with `--zero-empty`, write the result. Then import your CSVs or enter channels as usual; they come in clean.
+**Set up a new radio:** do the same **before** you program anything: read it, run the script on the file, write the result. Then import your CSVs or enter channels as usual; they come in clean.
 
 **Just check a file** (writes nothing):
 ```
